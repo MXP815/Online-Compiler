@@ -1,0 +1,46 @@
+# Root .gitignore for OnlineCompiler
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Backend - H2 database files
+OnlineCompiler-Backend/data/
+*.db
+*.mv.db
+*.trace.db
+
+# Backend - build output (already in backend .gitignore, but for safety)
+OnlineCompiler-Backend/target/
+
+# Frontend - dependencies and build output
+OnlineCompiler-Frontend/node_modules/
+OnlineCompiler-Frontend/dist/
+OnlineCompiler-Frontend/build/
+OnlineCompiler-Frontend/.cache/
+OnlineCompiler-Frontend/.parcel-cache/
+OnlineCompiler-Frontend/.next/
+OnlineCompiler-Frontend/.nuxt/
+OnlineCompiler-Frontend/.svelte-kit/
+OnlineCompiler-Frontend/coverage/
+
+# Frontend - local env
+OnlineCompiler-Frontend/.env.local
+OnlineCompiler-Frontend/.env.*.local

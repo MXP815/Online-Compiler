@@ -1,0 +1,116 @@
+{
+  "templates": [
+    {
+      "id": "java-basic",
+      "name": "Java 基础程序",
+      "language": "JAVA",
+      "icon": "java",
+      "description": "简单的 Java Hello World 程序",
+      "content": "public class HelloWorld {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, World! 🌸\");\n    }\n}"
+    },
+    {
+      "id": "java-class",
+      "name": "Java 类模板",
+      "language": "JAVA",
+      "icon": "java",
+      "description": "标准的 Java 类结构",
+      "content": "public class ${className} {\n    \n    /**\n     * 类的主方法\n     */\n    public static void main(String[] args) {\n        ${className} instance = new ${className}();\n        instance.run();\n    }\n    \n    /**\n     * 运行方法\n     */\n    public void run() {\n        // TODO: 实现你的逻辑\n        System.out.println(\"Running... ✨\");\n    }\n}"
+    },
+    {
+      "id": "java-oop",
+      "name": "Java OOP 模板",
+      "language": "JAVA",
+      "icon": "java",
+      "description": "面向对象编程模板",
+      "content": "public class ${className} {\n    \n    // 私有成员变量\n    private String name;\n    private int age;\n    \n    /**\n     * 构造方法\n     */\n    public ${className}(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n    \n    /**\n     * 获取名称\n     */\n    public String getName() {\n        return name;\n    }\n    \n    /**\n     * 设置名称\n     */\n    public void setName(String name) {\n        this.name = name;\n    }\n    \n    /**\n     * 获取年龄\n     */\n    public int getAge() {\n        return age;\n    }\n    \n    /**\n     * 设置年龄\n     */\n    public void setAge(int age) {\n        this.age = age;\n    }\n    \n    @Override\n    public String toString() {\n        return \"${className}{name='\" + name + \"', age=\" + age + \"}\";\n    }\n}"
+    },
+    {
+      "id": "java-array",
+      "name": "Java 数组操作",
+      "language": "JAVA",
+      "icon": "java",
+      "description": "数组的基本操作",
+      "content": "import java.util.Arrays;\n\npublic class ArrayOperations {\n    \n    public static void main(String[] args) {\n        // 创建数组\n        int[] numbers = {1, 2, 3, 4, 5};\n        \n        // 打印数组\n        System.out.println(\"数组内容: \" + Arrays.toString(numbers));\n        \n        // 遍历数组\n        System.out.println(\"\\n遍历数组:\");\n        for (int i = 0; i < numbers.length; i++) {\n            System.out.println(\"索引 \" + i + \": \" + numbers[i]);\n        }\n        \n        // 数组排序\n        Arrays.sort(numbers);\n        System.out.println(\"\\n排序后: \" + Arrays.toString(numbers));\n    }\n}"
+    },
+    {
+      "id": "java-collection",
+      "name": "Java 集合框架",
+      "language": "JAVA",
+      "icon": "java",
+      "description": "List、Map、Set 的使用",
+      "content": "import java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.HashSet;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.Set;\n\npublic class CollectionExample {\n    \n    public static void main(String[] args) {\n        // List 示例\n        List<String> fruits = new ArrayList<>();\n        fruits.add(\"Apple\");\n        fruits.add(\"Banana\");\n        fruits.add(\"Cherry\");\n        System.out.println(\"List: \" + fruits);\n        \n        // Set 示例\n        Set<String> uniqueFruits = new HashSet<>(fruits);\n        uniqueFruits.add(\"Apple\"); // 不会重复\n        System.out.println(\"Set: \" + uniqueFruits);\n        \n        // Map 示例\n        Map<String, Integer> fruitCounts = new HashMap<>();\n        fruitCounts.put(\"Apple\", 10);\n        fruitCounts.put(\"Banana\", 20);\n        System.out.println(\"Map: \" + fruitCounts);\n    }\n}"
+    },
+    {
+      "id": "java-exception",
+      "name": "Java 异常处理",
+      "language": "JAVA",
+      "icon": "java",
+      "description": "try-catch-finally 异常处理",
+      "content": "import java.util.Scanner;\n\npublic class ExceptionHandling {\n    \n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        \n        try {\n            System.out.print(\"请输入一个整数: \");\n            int number = Integer.parseInt(scanner.nextLine());\n            System.out.print(\"请输入除数: \");\n            int divisor = Integer.parseInt(scanner.nextLine());\n            \n            int result = divide(number, divisor);\n            System.out.println(\"结果: \" + result);\n            \n        } catch (NumberFormatException e) {\n            System.out.println(\"❌ 请输入有效的整数!\");\n        } catch (ArithmeticException e) {\n            System.out.println(\"❌ 不能除以零!\");\n        } finally {\n            scanner.close();\n            System.out.println(\"程序结束 ✨\");\n        }\n    }\n    \n    public static int divide(int dividend, int divisor) {\n        if (divisor == 0) {\n            throw new ArithmeticException(\"除数不能为零\");\n        }\n        return dividend / divisor;\n    }\n}"
+    },
+    {
+      "id": "java-thread",
+      "name": "Java 多线程",
+      "language": "JAVA",
+      "icon": "java",
+      "description": "线程创建和使用",
+      "content": "public class ThreadExample {\n    \n    public static void main(String[] args) {\n        // 方式1: 继承 Thread 类\n        MyThread thread1 = new MyThread();\n        thread1.start();\n        \n        // 方式2: 实现 Runnable 接口\n        Thread thread2 = new Thread(new MyRunnable());\n        thread2.start();\n        \n        System.out.println(\"主线程运行中...\");\n    }\n}\n\nclass MyThread extends Thread {\n    @Override\n    public void run() {\n        for (int i = 0; i < 5; i++) {\n            System.out.println(\"Thread 1: \" + i);\n            try {\n                Thread.sleep(100);\n            } catch (InterruptedException e) {\n                e.printStackTrace();\n            }\n        }\n    }\n}\n\nclass MyRunnable implements Runnable {\n    @Override\n    public void run() {\n        for (int i = 0; i < 5; i++) {\n            System.out.println(\"Thread 2: \" + i);\n            try {\n                Thread.sleep(100);\n            } catch (InterruptedException e) {\n                e.printStackTrace();\n            }\n        }\n    }\n}"
+    },
+    {
+      "id": "python-basic",
+      "name": "Python 基础程序",
+      "language": "PYTHON",
+      "icon": "python",
+      "description": "简单的 Python Hello World",
+      "content": "#!/usr/bin/env python3\n\"\"\"\nPython 基础程序示例\n\"\"\"\n\ndef main():\n    print(\"Hello, World! 🌸\")\n    print(\"欢迎使用在线编译器! ✨\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "id": "python-function",
+      "name": "Python 函数定义",
+      "language": "PYTHON",
+      "icon": "python",
+      "description": "函数定义和调用",
+      "content": "#!/usr/bin/env python3\n\"\"\"\nPython 函数定义示例\n\"\"\"\n\ndef greet(name: str) -> str:\n    \"\"\"向用户打招呼\"\"\"\n    return f\"Hello, {name}! 👋\"\n\ndef add(a: int, b: int) -> int:\n    \"\"\"返回两个数的和\"\"\"\n    return a + b\n\ndef calculate_average(numbers: list) -> float:\n    \"\"\"计算列表的平均值\"\"\"\n    if not numbers:\n        return 0.0\n    return sum(numbers) / len(numbers)\n\nif __name__ == \"__main__\":\n    print(greet(\"Alice\"))\n    print(f\"2 + 3 = {add(2, 3)}\")\n    print(f\"平均值: {calculate_average([1, 2, 3, 4, 5])}\")"
+    },
+    {
+      "id": "python-class",
+      "name": "Python 类定义",
+      "language": "PYTHON",
+      "icon": "python",
+      "description": "面向对象编程",
+      "content": "#!/usr/bin/env python3\n\"\"\"\nPython 类定义示例\n\"\"\"\n\nclass Person:\n    \"\"\"人员类\"\"\"\n    \n    def __init__(self, name: str, age: int):\n        \"\"\"构造方法\"\"\"\n        self.name = name\n        self.age = age\n    \n    def introduce(self) -> str:\n        \"\"\"自我介绍\"\"\"\n        return f\"大家好，我叫{self.name}，今年{self.age}岁。\"\n    \n    def have_birthday(self) -> None:\n        \"\"\"过生日\"\"\"\n        self.age += 1\n        print(f\"🎂 {self.name} 生日快乐! 现在 {self.age} 岁了!\")\n\nif __name__ == \"__main__\":\n    person = Person(\"小明\", 18)\n    print(person.introduce())\n    person.have_birthday()"
+    },
+    {
+      "id": "python-list",
+      "name": "Python 列表操作",
+      "language": "PYTHON",
+      "icon": "python",
+      "description": "列表的各种操作",
+      "content": "#!/usr/bin/env python3\n\"\"\"\nPython 列表操作示例\n\"\"\"\n\n# 创建列表\nfruits = [\"Apple\", \"Banana\", \"Cherry\", \"Date\"]\nprint(f\"原始列表: {fruits}\")\n\n# 添加元素\nfruits.append(\"Elderberry\")\nprint(f\"添加后: {fruits}\")\n\n# 插入元素\nfruits.insert(1, \"Blueberry\")\nprint(f\"插入后: {fruits}\")\n\n# 删除元素\nfruits.remove(\"Banana\")\nprint(f\"删除后: {fruits}\")\n\n# 列表推导式\nsquared_numbers = [x ** 2 for x in range(1, 6)]\nprint(f\"平方数: {squared_numbers}\")\n\n# 过滤列表\neven_numbers = [x for x in range(1, 11) if x % 2 == 0]\nprint(f\"偶数: {even_numbers}\")"
+    },
+    {
+      "id": "javascript-basic",
+      "name": "JavaScript 基础",
+      "language": "JAVASCRIPT",
+      "icon": "javascript",
+      "description": "简单的 JavaScript 程序",
+      "content": "/**\n * JavaScript 基础示例\n */\n\nfunction greet(name) {\n    console.log(`Hello, ${name}! 🌸`);\n}\n\nfunction add(a, b) {\n    return a + b;\n}\n\n// 使用示例\nconst userName = \"Developer\";\ngreet(userName);\n\nconst result = add(5, 3);\nconsole.log(`5 + 3 = ${result}`);\n\nconsole.log(\"欢迎使用在线编译器! ✨\");"
+    },
+    {
+      "id": "javascript-es6",
+      "name": "JavaScript ES6+",
+      "language": "JAVASCRIPT",
+      "icon": "javascript",
+      "description": "ES6+ 特性示例",
+      "content": "/**\n * JavaScript ES6+ 特性示例\n */\n\n// 箭头函数\nconst greet = (name) => console.log(`Hello, ${name}! 👋`);\n\n// 模板字符串\nconst person = {\n    name: \"Alice\",\n    age: 25\n};\nconst description = `${person.name} is ${person.age} years old.`;\n\n// 解构赋值\nconst { name, age } = person;\n\n// 数组方法\nconst numbers = [1, 2, 3, 4, 5];\nconst doubled = numbers.map(x => x * 2);\nconst evenNumbers = numbers.filter(x => x % 2 === 0);\nconst sum = numbers.reduce((acc, x) => acc + x, 0);\n\n// Promise\nconst fetchData = () => {\n    return new Promise((resolve) => {\n        setTimeout(() => resolve(\"Data loaded! ✨\"), 1000);\n    });\n};\n\n// 使用示例\ngreet(\"World\");\nconsole.log(description);\nconsole.log(\"Doubled:\", doubled);\nconsole.log(\"Even:\", evenNumbers);\nconsole.log(\"Sum:\", sum);\nfetchData().then(data => console.log(data));"
+    },
+    {
+      "id": "typescript-basic",
+      "name": "TypeScript 基础",
+      "language": "TYPESCRIPT",
+      "icon": "typescript",
+      "description": "TypeScript 类型系统",
+      "content": "/**\n * TypeScript 基础示例\n */\n\n// 类型定义\ninterface Person {\n    name: string;\n    age: number;\n    isStudent?: boolean;\n}\n\nfunction greet(person: Person): string {\n    return `Hello, ${person.name}! You are ${person.age} years old.`;\n}\n\n// 泛型函数\nfunction identity<T>(arg: T): T {\n    return arg;\n}\n\n// 枚举\nenum Color {\n    Red = \"#FF0000\",\n    Green = \"#00FF00\",\n    Blue = \"#0000FF\"\n}\n\n// 使用示例\nconst user: Person = {\n    name: \"Bob\",\n    age: 30,\n    isStudent: false\n};\n\nconsole.log(greet(user));\nconsole.log(identity<string>(\"Hello\"));\nconsole.log(`Red color: ${Color.Red}`);"
+    }
+  ]
+}

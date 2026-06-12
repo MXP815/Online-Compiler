@@ -1,0 +1,272 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-color: #ec4899;
+  --secondary-color: #a855f7;
+  --bg-color: #fff0f5;
+  --text-color: #1f2937;
+  --border-color: #fbcfe8;
+  --gradient-start: #fdf2f8;
+  --gradient-end: #fae8ff;
+  --accent-color: #f472b6;
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Comic Sans MS', 'Chalkboard', 'Comic Neue', cursive, sans-serif;
+  background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+  min-height: 100vh;
+  color: var(--text-color);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 可爱的滚动条 */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #ffd6e6 0%, #c1e1ff 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff6b9d 0%, #c44fff 100%);
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff8fb3 0%, #d87fff 100%);
+}
+
+/* 可爱的按钮样式 */
+.cute-button {
+  background: linear-gradient(135deg, #ff6b9d 0%, #c44fff 100%);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 24px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+  transition: all 0.3s ease;
+}
+
+.cute-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 107, 157, 0.6);
+}
+
+.cute-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(255, 107, 157, 0.4);
+}
+
+/* 可爱的卡片样式 */
+.cute-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.cute-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* 可爱的输入框 */
+.cute-input {
+  border: 3px solid #ffd6e6;
+  border-radius: 15px;
+  padding: 12px 16px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: #fff5f8;
+}
+
+.cute-input:focus {
+  outline: none;
+  border-color: #ff6b9d;
+  box-shadow: 0 0 20px rgba(255, 107, 157, 0.3);
+}
+
+/* 可爱的标题 */
+.cute-title {
+  color: #ff6b9d;
+  text-shadow: 2px 2px 4px rgba(255, 107, 157, 0.3);
+}
+
+/* 可爱的动画 */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+.animate-bounce-cute {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+.animate-sparkle {
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+/* 可爱的渐变背景 */
+.cute-gradient-bg {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 25%, #ffecd2 50%, #c1e1ff 75%, #ffecd2 100%);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 可爱的装饰元素 */
+.cute-decoration {
+  position: relative;
+}
+
+.cute-decoration::before {
+  content: '✧';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  color: #ff6b9d;
+  font-size: 20px;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.cute-decoration::after {
+  content: '✦';
+  position: absolute;
+  bottom: -10px;
+  right: -10px;
+  color: #c44fff;
+  font-size: 18px;
+  animation: sparkle 2s ease-in-out infinite 0.5s;
+}
+
+/* 可爱的边框 */
+.cute-border {
+  border: 4px solid;
+  border-image: linear-gradient(135deg, #ff6b9d, #c44fff, #7b68ee) 1;
+}
+
+/* 可爱的文字效果 */
+.cute-text {
+  color: #ff6b9d;
+  text-shadow: 2px 2px 0 #ffd6e6, 4px 4px 0 #c1e1ff;
+}
+
+/* 可爱的标签 */
+.cute-tag {
+  background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+  color: #e17055;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+/* 可爱的复选框 */
+.cute-checkbox {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 3px solid #ffd6e6;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cute-checkbox:checked {
+  background: linear-gradient(135deg, #ff6b9d 0%, #c44fff 100%);
+  border-color: #ff6b9d;
+  box-shadow: 0 0 15px rgba(255, 107, 157, 0.5);
+}
+
+.cute-checkbox:checked::after {
+  content: '✓';
+  display: block;
+  text-align: center;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* 可爱的星星评分 */
+.cute-star {
+  color: #ffeaa7;
+  text-shadow: 1px 1px 2px #fdcb6e;
+}
+
+.cute-star.filled {
+  color: #fdcb6e;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .cute-card {
+    padding: 16px;
+    margin: 10px;
+  }
+  
+  .cute-button {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
