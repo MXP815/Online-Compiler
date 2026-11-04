@@ -3,19 +3,19 @@ spring:
     name: online-compiler-backend
   
   datasource:
-    url: jdbc:mysql://localhost:3306/online_compiler?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
-    username: root
-    password: ma20041010
+    url: ${DB_URL:jdbc:mysql://localhost:3306/online_compiler?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
   
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: true
+    open-in-view: false
     properties:
       hibernate:
         format_sql: true
-        dialect: org.hibernate.dialect.MySQLDialect
 
   data:
     redis:
@@ -36,7 +36,7 @@ server:
 
 # JWT配置
 jwt:
-  secret: ${JWT_SECRET:your-secret-key-here-change-in-production}
+  secret: ${JWT_SECRET}
   expiration: ${JWT_EXPIRATION:86400000} # 24小时
   refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800000} # 7天
 

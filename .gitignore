@@ -44,3 +44,11 @@ OnlineCompiler-Frontend/coverage/
 # Frontend - local env
 OnlineCompiler-Frontend/.env.local
 OnlineCompiler-Frontend/.env.*.local
+
+# Local overrides that may contain credentials (never commit)
+*.local.yml
+*.local.yaml
+application-local.properties
+
+# Keep the env template under version control
+!.env.example
